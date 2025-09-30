@@ -1,103 +1,110 @@
 import Image from "next/image";
+import ArsenalBg from "@/public/arsenal-background.jpg";
+import PlayImage from "@/public/play-image.png";
+import PlayIcon from "@/public/play-icon.png";
+import Stars from "@/public/stars.png";
+import Trustpilot from "@/public/trustpilot.png";
+import Check from "@/public/check.png";
+import Carousal from "./components/carousal";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
+    <div className="w-full h-screen overflow-hidden flex items-center justify-center">
+      <div className="relative xl:w-[90%] w-[95%] rounded-[32px] md:rounded-[40px] overflow-hidden h-fit lg:h-[450px] pt-[48px] p-5 gap-10 lg:p-[48px]">
+        <div className="blue-gradient w-full h-full absolute top-0 left-0 z-30"></div>
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+          src={ArsenalBg}
+          alt="Arsenal Background"
+          className="w-full h-full object-cover absolute top-0 left-0"
         />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="flex justify-between relative z-50">
+          <div>
+            <h1 className="font-jakarta xl:text-[64px] lg:text-[48px] text-[26px] md:text-[36px] font-semibold text-white">
+              Arsenal Tickets
+            </h1>
+            <p className="font-jakarta md:text-base text-sm xl:text-lg text-white xl:w-[520px] w-[300px] md:w-[350px] mt-3 md:mt-0">
+              Buy Arsenal tickets for Premier League, Champions League, and Cup
+              matches at Emirates Stadium. Secure your seats to watch the
+              Gunners live in action.
+            </p>
+
+            <div className="mt-8 flex items-center lg:gap-8 gap-4">
+              <div className="relative w-[92px] h-[92px]">
+                <Image
+                  src={PlayImage}
+                  alt="Play Icon"
+                  className="w-full h-full object-cover"
+                />
+                <Image
+                  src={PlayIcon}
+                  alt="Play Icon"
+                  className="absolute top-1/2 -translate-y-1/2 right-[-12px] w-8 h-8"
+                />
+              </div>
+
+              <p className="font-jakarta text-white lg:text-base text-sm w-[213px]">
+                Watch some highlights from our customers
+              </p>
+            </div>
+
+            <div className="mt-10 md:mt-8 flex items-center gap-2">
+              <p className="font-jakarta text-white lg:text-base text-xs sm:text-sm xl:text-lg">Excellent</p>
+              <Image
+                src={Stars}
+                alt="Stars"
+                className="w-auto xl:h-[20px] sm:h-[16px] h-[12px] object-cover"
+              />
+              <div className="flex items-center gap-1 font-jakarta text-white lg:text-base text-xs sm:text-sm xl:text-lg">
+                <h1 className="font-bold">436</h1>
+                <p>reviews on</p>
+              </div>
+              <Image
+                src={Trustpilot}
+                alt="Trustpilot"
+                className="w-[80px] xl:h-auto h-[20px] object-cover"
+              />
+            </div>
+          </div>
+
+          <div className="hidden md:flex flex-col justify-between gap-5 h-full">
+            <div className="flex flex-col gap-2 items-end">
+              <div className="flex items-center gap-2 check-bg py-2 px-3 rounded-full backdrop-blur-2xl">
+                <Image
+                  src={Check}
+                  alt="Check"
+                  className="size-5 object-cover"
+                />
+                <p className="font-jakarta text-white text-sm">
+                  24/7 travel butler
+                </p>
+              </div>
+              <div className="flex items-center gap-2 check-bg py-2 px-3 rounded-full backdrop-blur-2xl">
+                <Image
+                  src={Check}
+                  alt="Check"
+                  className="size-5 object-cover"
+                />
+                <p className="font-jakarta text-white text-sm">
+                  Best price are guaranteed
+                </p>
+              </div>
+              <div className="flex items-center gap-2 check-bg py-2 px-3 rounded-full backdrop-blur-2xl">
+                <Image
+                  src={Check}
+                  alt="Check"
+                  className="size-5 object-cover"
+                />
+                <p className="font-jakarta text-white text-sm">
+                  We guarantee seats together
+                </p>
+              </div>
+            </div>
+
+            <Carousal />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
     </div>
   );
 }
